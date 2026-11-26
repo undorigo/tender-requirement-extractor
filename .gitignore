@@ -1,0 +1,16 @@
+
+# project data — track the manifest, not the bytes
+data/raw/
+data/text/
+.env
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# internal strategy doc, not for a public repo
+docs/HANDOVER.md
