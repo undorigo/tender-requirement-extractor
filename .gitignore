@@ -14,3 +14,5 @@ __pycache__/
 
 # internal strategy doc, not for a public repo
 docs/HANDOVER.md
+
+data/corpus/
