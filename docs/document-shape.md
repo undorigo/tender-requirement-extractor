@@ -77,3 +77,44 @@ I was excepting a table, which the document does not include. I did not except t
 **The level can sit in the heading, not in the sentence.** Seven subsections are titled "Zwingende Punkte", e.g. 4.3.2 "Zwingende Punkte (Fahrer- und Fahrzeugdisposition)", page 12. Some bullets underneath say *muss*; others are bare phrases with no marker at all, e.g. "Schnelle Turnusplanung über verschiedene Turnusgruppen." The heading is what makes them mandatory. The subsection before (4.3.1 "Allgemein") is prose. No heading for optional points was found.
 
 Consequences: a keyword search on *muss* misses these bullets. Open question for the schema: when the marker comes from a heading, what goes into the verbatim-marker field?
+## 754630-2026 Fürstenfeldbruck — Anlage 1 Technisches Leistungsverzeichnis, 11 pages
+*Gold-set document. The Leistungsbeschreibung (17 pages) had only six "muss": it describes the services in prose. The requirement catalogue is Anlage 1, which replaced it in the corpus (D-015).*
+
+**How is a requirement marked as mandatory?**
+
+**Two levels or three?**
+
+**What is ONE requirement?**
+
+**Do requirements have IDs?**
+
+**What else travels with each one?**
+
+**Prose, tables, bullets, or mixed?**
+(if tables: how does `data/text/754630-2026.txt` render them?)
+
+**Where does it get messy?**
+
+**Is there a legend defining the markers? Which page?**
+
+## 728762-2026 Eisenach — Leistungsbeschreibung, 25 pages
+*Hard slice, labelled later (Wed 9 Dec). Mixes civil installation with IT: which parts are which?*
+
+**How is a requirement marked as mandatory?**
+
+**Two levels or three?**
+
+**What is ONE requirement?**
+
+**Do requirements have IDs?**
+
+**What else travels with each one?**
+
+**Prose, tables, bullets, or mixed?**
+(if tables: how does `data/text/728762-2026.txt` render them?)
+
+**Where does it get messy?**
+
+**Is there a legend defining the markers? Which page?**
+
+## Across the three documents: what agrees, what differs
