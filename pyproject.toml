@@ -1,17 +1,24 @@
 [project]
 name = "tender-requirement-extractor"
 version = "0.1.0"
-description = "Extracts structured requirements from German energy-sector procurement documents, with an eval harness"
+description = "Extracts structured requirements from German public-sector software tender documents, with an eval harness"
 readme = "README.md"
 authors = [
     { name = "undorigo", email = "ivokafemann@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pymupdf>=2.2",
+]
 
 [project.scripts]
-tender-requirement-extractor = "tender_requirement_extractor:main"
+tender-requirement-extractor = "tender_requirement_extractor.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
