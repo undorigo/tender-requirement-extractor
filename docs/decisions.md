@@ -139,7 +139,7 @@ Template:
 - **Date:** 2026-12-01
 - **Status:** Decided
 - **Decision:** For Fürstenfeldbruck the corpus document is Anlage 1, "Technisches Leistungsverzeichnis" (11 pages), replacing the Leistungsbeschreibung (17 pages).
-- **Why:** The Leistungsbeschreibung describes the services in prose and hardly marks levels. Anlage 1 holds the requirement catalogue: about 102 rows with buyer IDs (TEC-nnn), a level per row (M/S/O) and a legend on page 1. The original file was chosen by its name, and filenames are not reliable.
+- **Why:** The Leistungsbeschreibung describes the services in prose and hardly marks levels. Anlage 1 holds the requirement catalogue: about 102 rows with buyer IDs (TEC-nnn), a level per row (M/S/O) and a legend on page 2. The original file was chosen by its name, and filenames are not reliable.
 - **Consequence:** Still one document per tender (D-001). It is a PDF, so D-004 does not apply. Requirements stated only in the Leistungsbeschreibung's prose are not covered; the README says so. Manifest updated (file, hash, pages, marker convention).
 
 ### D-016 Fürstenfeldbruck gold set: the buyer's table, reviewed row by row
@@ -149,6 +149,47 @@ Template:
 - **Why:** In this document the buyer has already made the decisions that make up a label. Copying about 102 rows by hand would add typos, not judgement. D-009 keeps model judgement out of the gold set, and there is none here.
 - **Consequence:** Two kinds of gold document: FWU, where Ivo decides the levels (prose), and Fürstenfeldbruck, where the buyer decides them (table). The README states both. The converter is written after the schema exists.
 
+## Product scope
+
+### D-017 Tender overview out of scope
+- **Date:** 2026-12-02
+- **Status:** Decided
+- **Decision:** The pilot extracts and classifies individual requirements only. It does not produce an overview of the tender: what is bought, for whom, how big, how long, by when, how it is scored.
+- **Why:** The requirement list is what bidders must answer position by position, and missing one disqualifies them, so it is the part to measure. An overview is a summary with no gold list, so precision and recall do not apply. Much of it already exists as structured data in the TED notice (title, description, CPV code, deadline).
+- **Consequence:** The schema may store the section title next to the section number, so each requirement keeps its context. The README describes a tender overview, built from the TED notice and the document's statement of the contract's subject, as part of the production path.
+
+## Eisenach
+
+### D-018 Eisenach: field hardware and installation out of scope
+- **Date:** 2026-12-02
+- **Status:** Decided
+- **Decision:** For Eisenach, only the software chapters are labelled: 1 (Einleitung), 2 (PLS-Zentrale), 3 (Schnittstellen), 8 (Bürgerinformations- und Mobilitätsdashboard) and 9 (Wartung). Chapters 4 to 7 (LED signs, cameras, parking sites, roadside units: equipment on the street and its installation, including construction work) are out. Chapters 10 (scoring) and 11 (price list) are not requirement lists.
+- **Why:** The corpus is software tenders (D-002). Requirements for masts, foundations and display brightness need different expertise to label and say nothing about software requirement extraction.
+- **Consequence:** The gold set covers only the chapters in scope. When the model runs on the whole document, items extracted from chapters 4 to 7 are filtered out by section before scoring, not counted as false positives. Stated in the README.
+
+### D-019 A stated goal is not a requirement
+- **Date:** 2026-12-02
+- **Status:** Decided
+- **Decision:** Sentences that state a goal ("Ziel ist …") are not requirements.
+- **Why:** In Eisenach they follow a requirement and give its reason. They say why, not what the contractor must deliver.
+- **Consequence:** A model that extracts them loses precision. Applies to all documents, not only Eisenach.
+
+## Labelling rules
+
+### D-020 Levels in prose are labelled by the word, not by legal interpretation
+- **Date:** 2026-12-02
+- **Status:** Decided
+- **Decision:** In prose, *soll/sollen* is labelled desired and *kann* optional, even where the context reads as mandatory. Such sentences are logged as contradictions, as for the Fürstenfeldbruck table (D-016).
+- **Why:** The usual convention in German tenders is *muss* = exclusion criterion, *soll* = scored, *kann* = optional, and Fürstenfeldbruck's legend states it. But documents do not use *soll* consistently (Eisenach: 0 *muss* and 13 *soll* in chapter 5, 86 *muss* and 9 *soll* in chapter 2). Deciding what the buyer meant would be a legal judgement the pilot cannot make reliably. The word in the text can be checked.
+- **Consequence:** Builds on D-013: level and verbatim marker are both stored. Scores are reported twice, with *soll* counted as mandatory and as its own level. The contradiction log is reported in the README.
+
+### D-021 One requirement in prose: a sentence or a bullet
+- **Date:** 2026-12-02
+- **Status:** Decided
+- **Decision:** In prose, one sentence with an obligation marker is one requirement, even if it lists several actions. Each bullet under a lead-in with a marker is one requirement and takes the lead-in's level. Markers: *muss/müssen*, *soll/sollen*, *ist/sind/hat … zu* + infinitive, *verpflichtet*, *darf nicht*. *können* giving the contractor permission is not a requirement. In a table, one row is one requirement.
+- **Why:** A sentence or a bullet can be found verbatim in the text, which the matching needs (D-014). Splitting a sentence into separate obligations is a judgement that would vary between labelling sessions.
+- **Consequence:** A model that splits a sentence or a table row into parts gets one match and false positives for the rest, so the prompt must state the unit. Whether a lead-in that only introduces its bullets is itself a requirement stays open (see Open questions).
+
 ---
 
 ## Open questions
@@ -157,6 +198,7 @@ Template:
 - **Exceptions and conditions** (FWU 4.4, first paragraph): one requirement per distinct action, with its exception attached? Is a conditional requirement ("Bei einem Wechsel …") a requirement?
 - **Bidder and team qualifications** (FWU 4.4 bullets): in the gold set or not? Argument for including them: FWU section 5 makes the Anforderungsbeschreibung the basis of the contract.
 - **Level set by a heading** (Kirchweihtal "Zwingende Punkte"): what goes into the verbatim-marker field?
-- **Eisenach civil installation:** in scope or excluded?
-- **Fürstenfeldbruck rows that may not be requirements:** section 13 (Technische Kostenpositionen) and section 14 (Antwortschema für den Anbieter)?
+- **Fürstenfeldbruck rows that may not be requirements:** section 12 (Technische Abnahme, TEC-103 to TEC-110: acceptance tests with a Nachweis column and no level), section 13 (Technische Kostenpositionen) and section 14 (Antwortschema für den Anbieter)?
+- **Fürstenfeldbruck sentences outside the table:** some prose sentences outside the rows carry *muss*, *soll* or *zu* + infinitive. The converter reads only the rows. Are these sentences in the gold set?
+- **One Fürstenfeldbruck row, several obligations** (e.g. TEC-003): is the gold unit the buyer's row, and how is a model scored that splits the row into parts?
 - **Is one prose document enough as gold?** FWU is the only hand-labelled prose document until Eisenach is labelled.
