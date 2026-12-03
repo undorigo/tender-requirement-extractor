@@ -92,7 +92,7 @@ Template:
 ### D-009 Gold labels are written by a human only
 - **Date:** 2026-12-01
 - **Status:** Decided
-- **Decision:** Every gold label is decided by Ivo. Claude may only put his labels into the file format and check the format. Drafting labels with an LLM and correcting them was considered and rejected.
+- **Decision:** Every gold label is decided by the author. Claude may only put these labels into the file format and check the format. Drafting labels with an LLM and correcting them was considered and rejected.
 - **Why:** The gold set is the measuring stick for an LLM. If an LLM writes it, the number measures agreement between models, not correctness. Correctors also tend to accept a draft as it stands.
 - **Consequence:** Stated in the README as a considered and rejected option.
 
@@ -145,9 +145,9 @@ Template:
 ### D-016 Fürstenfeldbruck gold set: the buyer's table, reviewed row by row
 - **Date:** 2026-12-01
 - **Status:** Decided
-- **Decision:** A converter written by Claude reads the buyer's table into the gold format: ID, text and level exactly as published, with no language model involved. Ivo reviews every row, decides which rows are out under the labelling rules, and logs every row where the wording contradicts the level column.
+- **Decision:** A converter written by Claude reads the buyer's table into the gold format: ID, text and level exactly as published, with no language model involved. The author reviews every row, decides which rows are out under the labelling rules, and logs every row where the wording contradicts the level column.
 - **Why:** In this document the buyer has already made the decisions that make up a label. Copying about 102 rows by hand would add typos, not judgement. D-009 keeps model judgement out of the gold set, and there is none here.
-- **Consequence:** Two kinds of gold document: FWU, where Ivo decides the levels (prose), and Fürstenfeldbruck, where the buyer decides them (table). The README states both. The converter is written after the schema exists.
+- **Consequence:** Two kinds of gold document: FWU, where the author decides the levels (prose), and Fürstenfeldbruck, where the buyer decides them (table). The README states both. The converter is written after the schema exists.
 
 ## Product scope
 
@@ -190,6 +190,29 @@ Template:
 - **Why:** A sentence or a bullet can be found verbatim in the text, which the matching needs (D-014). Splitting a sentence into separate obligations is a judgement that would vary between labelling sessions.
 - **Consequence:** A model that splits a sentence or a table row into parts gets one match and false positives for the rest, so the prompt must state the unit. Whether a lead-in that only introduces its bullets is itself a requirement stays open (see Open questions).
 
+## Schema
+
+### D-022 Every requirement names its document
+- **Date:** 2026-12-03
+- **Status:** Decided
+- **Decision:** Each requirement carries the notice ID of the document it comes from (e.g. `751894-2026`), as a field. Gold files are still kept one per document.
+- **Why:** Matching must only pair requirements from the same document. When documents are pooled for an overall score, a requirement that does not say where it came from could be paired with one from another document.
+- **Consequence:** One field in the schema. The scoring function matches per notice ID.
+
+### D-023 The marker is the word that sets the level, wherever it stands
+- **Date:** 2026-12-03
+- **Status:** Decided
+- **Decision:** The marker field holds the word that sets the level, wherever it was found: in the sentence ("muss"), in the lead-in ("müssen"), in a heading ("Zwingende Punkte") or in a table column ("M"). A second field records where it was found, from a fixed list (sentence, lead-in, heading, table).
+- **Why:** Every level stays traceable to the word that set it. Results can be reported by where the marker came from, which tests the prediction that keyword search misses levels inherited from a heading or a lead-in.
+- **Consequence:** Two fields in the schema: marker (text) and marker source (fixed values). Resolves the open question on Kirchweihtal's headings.
+
+### D-024 Gold files are not in the repository
+- **Date:** 2026-12-03
+- **Status:** Decided
+- **Decision:** The gold set is stored as one file per document, `data/gold/<notice_id>.jsonl`, one requirement per line in the schema's format. The folder is not tracked in git.
+- **Why:** The gold files quote the buyers' sentences word for word; for Fürstenfeldbruck that is nearly the whole table. The same reason keeps the PDFs out (D-007).
+- **Consequence:** The tests show the format with a few made-up lines. The gold files must be backed up outside the repository, with the corpus.
+
 ---
 
 ## Open questions
@@ -197,7 +220,6 @@ Template:
 - **Lead-ins that only carry the obligation** ("… muss geeignet sein. Dies bedeutet:", FWU 4.4): is the lead-in itself a requirement, or only the bullets?
 - **Exceptions and conditions** (FWU 4.4, first paragraph): one requirement per distinct action, with its exception attached? Is a conditional requirement ("Bei einem Wechsel …") a requirement?
 - **Bidder and team qualifications** (FWU 4.4 bullets): in the gold set or not? Argument for including them: FWU section 5 makes the Anforderungsbeschreibung the basis of the contract.
-- **Level set by a heading** (Kirchweihtal "Zwingende Punkte"): what goes into the verbatim-marker field?
 - **Fürstenfeldbruck rows that may not be requirements:** section 12 (Technische Abnahme, TEC-103 to TEC-110: acceptance tests with a Nachweis column and no level), section 13 (Technische Kostenpositionen) and section 14 (Antwortschema für den Anbieter)?
 - **Fürstenfeldbruck sentences outside the table:** some prose sentences outside the rows carry *muss*, *soll* or *zu* + infinitive. The converter reads only the rows. Are these sentences in the gold set?
 - **One Fürstenfeldbruck row, several obligations** (e.g. TEC-003): is the gold unit the buyer's row, and how is a model scored that splits the row into parts?

@@ -3,7 +3,7 @@
 Read docs/HANDOVER.md first. Its opening section governs everything.
 
 ## Hard rule
-No code enters this repository that Ivo cannot explain line by line.
+No code enters this repository that the author cannot explain line by line.
 
 ## You do NOT write these — he does
 - the scraper

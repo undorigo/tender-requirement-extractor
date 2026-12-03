@@ -2,6 +2,7 @@
 # project data — track the manifest, not the bytes
 data/raw/
 data/text/
+data/gold/
 .env
 
 # python

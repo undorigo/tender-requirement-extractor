@@ -219,7 +219,7 @@ What differs:
 - The unit differs: in Fürstenfeldbruck the buyer decides what one item is (one row, even if it holds three obligations, TEC-003); in the prose documents the sentence rule decides (D-021). Matching is one-to-one (D-014), so a model that splits TEC-003 into three gets one match and two false positives. The prompt must say that in a table one row is one requirement.
 
 ## What this means for the extractor
-*Draft by Claude, agreed 2 December. Ivo to rephrase in his own words.*
+*Draft by Claude, agreed 2 December. To be rephrased by the author.*
 
 **Where a keyword search for muss/soll/kann will do well:** prose sentences with "muss" (FWU, Eisenach chapter 2).
 
